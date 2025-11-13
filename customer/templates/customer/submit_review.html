@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Review - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .review-container {
+        margin-top: 50px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        font-weight: bold;
+    }
+    .form-group textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: vertical;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="container review-container">
+    <h2>Submit Review for {{ product.name }}</h2>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_review_text">Review</label>
+            {{ form.review_text }}
+        </div>
+        <div class="form-group">
+            <label for="id_rating">Rating</label>
+            {{ form.rating }}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+</div>
+</section>
+{% endblock %}

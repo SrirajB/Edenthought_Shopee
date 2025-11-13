@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Address - Shopease{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Delete Address</h2>
+    <hr>
+    <p>Are you sure you want to delete this address?</p>
+    <p>{{ address }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="{% url 'customer:profile' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

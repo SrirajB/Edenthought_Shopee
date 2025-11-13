@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Product Detail - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        padding-top: 20px;
+    }
+    .product-detail-container {
+        display: flex;
+        padding: 20px;
+        background-color: #fff;
+        margin-top: 50px;
+    }
+    .product-images {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .product-images img {
+        max-width: 100%;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+    .thumbnail-images {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .thumbnail-images img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        margin: 5px;
+        cursor: pointer;
+    }
+    .product-details {
+        flex: 2;
+        padding: 20px;
+    }
+    .product-details h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    .product-details .price {
+        font-size: 1.5rem;
+        color: #f00;
+        margin-bottom: 10px;
+    }
+    .product-details .old-price {
+        text-decoration: line-through;
+        color: #999;
+        margin-left: 10px;
+    }
+    .product-details .discount {
+        color: green;
+        font-size: 1.2rem;
+        margin-left: 10px;
+    }
+    .product-details .buttons {
+        margin-top: 20px;
+    }
+    .product-details .btn {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        border: none;
+        cursor: pointer;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+    .product-details .add-to-cart {
+        background-color: orange;
+        color: #fff;
+    }
+    .product-details .buy-now {
+        background-color: #f00;
+        color: #fff;
+    }
+    .product-details .wishlist {
+        background-color: #007bff;
+        color: #fff;
+    }
+    .additional-info {
+        padding: 20px;
+        background-color: #f9f9f9;
+        margin-top: 20px;
+        margin-bottom: 50px;
+    }
+    .additional-info h3 {
+        margin-bottom: 10px;
+    }
+    .ratings-reviews {
+        margin-top: 20px;
+    }
+    .review {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+    }
+    .review .review-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .review .review-header img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        margin-right: 10px;
+        border-radius: 50%;
+    }
+    .review .review-body {
+        font-size: 1rem;
+    }
+    .review .review-footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: #555;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="product-detail-container">
+    <div class="product-images">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="main-image">
+        <div class="thumbnail-images">
+            <img src="{{ product.image.url }}" alt="Thumbnail">
+        </div>
+    </div>
+    <div class="product-details">
+        <h2>{{ product.name }}</h2>
+        <div class="price">
+            ${{ product.discounted_price|floatformat:2 }}
+            {% if product.discount %}
+                <span class="old-price">${{ product.price|floatformat:2 }}</span>
+                <span class="discount">{{ product.discount }}% off</span>
+            {% endif %}
+        </div>
+        <p>{{ product.description }}</p>
+        <div class="buttons">
+            <a href="{% url 'customer:add_to_cart' product.id %}" class="btn add-to-cart">Add to Cart</a>
+            <!-- <a href="{% url 'customer:buy_now' product.id %}" class="btn buy-now">Buy Now</a> -->
+            {% if in_wishlist %}
+                <a href="{% url 'customer:remove_from_wishlist' product.id %}" class="btn wishlist">Remove from Wishlist</a>
+            {% else %}
+                <a href="{% url 'customer:add_to_wishlist' product.id %}" class="btn wishlist">Add to Wishlist</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<div class="additional-info">
+    <div class="ratings-reviews">
+        <h3>Ratings & Reviews</h3>
+        {% for review in product.reviews.all %}
+        <div class="review">
+            <div class="review-header">
+                <img src="https://via.placeholder.com/50" alt="Reviewer">
+                <div>
+                    <strong>{{ review.user.username }}</strong>
+                    <div>Rating: {{ review.rating }} stars</div>
+                </div>
+            </div>
+            <div class="review-body">
+                <p>{{ review.review_text }}</p>
+            </div>
+            <div class="review-footer">
+                <span>{{ review.date|date:"F j, Y" }}</span>
+                <span>Seller: {{ review.reply_text }}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+</div>
+</section>
+{% endblock %}

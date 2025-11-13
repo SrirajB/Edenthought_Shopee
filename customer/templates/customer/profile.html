@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        margin-top: 50px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .profile-header {
+        margin-bottom: 20px;
+    }
+    .address-list {
+        margin-top: 20px;
+    }
+    .address-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #fff;
+    }
+    .address-actions {
+        display: flex;
+        gap: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="container profile-container">
+    <div class="profile-header">
+        <h2>Profile</h2>
+        <hr>
+        <h4>User Details</h4>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+    <div class="address-list">
+        <h4>Addresses</h4>
+        <a href="{% url 'customer:add_address' %}" class="btn btn-primary mb-3">Add Address</a>
+        <div class="list-group">
+            {% for address in addresses %}
+                <div class="list-group-item address-item">
+                    <p>{{ address }}</p>
+                    <div class="address-actions">
+                        <a href="{% url 'customer:edit_address' address.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                        <form method="post" action="{% url 'customer:delete_address' address.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</section>
+{% endblock %}

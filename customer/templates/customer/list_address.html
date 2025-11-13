@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}My Addresses - Shopease{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>My Addresses</h2>
+    <hr>
+    <a href="{% url 'customer:add_address' %}" class="btn btn-primary mb-3">Add Address</a>
+    <ul class="list-group">
+        {% for address in addresses %}
+            <li class="list-group-item">
+                <p>{{ address }}</p>
+                <a href="{% url 'customer:edit_address' address.id %}" class="btn btn-secondary">Edit</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

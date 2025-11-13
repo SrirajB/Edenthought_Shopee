@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-container {
+        padding: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    .cart-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    .cart-actions a, .cart-actions button {
+        padding: 10px 20px;
+        font-size: 16px;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+    }
+    .cart-actions button {
+        background-color: #dc3545;
+    }
+    .cart-actions a.disabled {
+        background-color: #6c757d;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="cart-container">
+    <h2>Your Cart</h2>
+    {% if cart_items %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>${{ item.product.discounted_price|floatformat:2 }}</td>
+                <td>
+                    <form method="post" action="{% url 'customer:update_cart' item.pk %}">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>${{ item.total_price|floatformat:2 }}</td>
+                <td>
+                    <form method="post" action="{% url 'customer:remove_from_cart' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><strong>Total:</strong> ${{ total_price|floatformat:2 }}</p>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+    <div class="cart-actions">
+        <a href="{% url 'customer:checkout' %}" class="{% if not cart_items %}disabled{% endif %}">Proceed to Checkout</a>
+        <a href="{% url 'customer:home' %}">Continue Shopping</a>
+    </div>
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .orders-container {
+        margin-top: 50px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .order {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background-color: #fff;
+    }
+    .order-summary {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+    .order-item {
+        display: flex;
+        flex: 1 1 100%;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+    }
+    .order-item img {
+        max-width: 100px;
+        margin-right: 20px;
+        border-radius: 5px;
+    }
+    .order-item-details {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .order-item-details h5 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    .order-item-details p {
+        margin: 5px 0;
+        flex: 1;
+        text-align: center;
+    }
+    .order-details {
+        margin-top: 20px;
+    }
+    .order-detail-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    .order-status {
+        font-weight: bold;
+        color: #007bff;
+        margin-top: 10px;
+    }
+    .btn-container {
+        display: flex;
+        gap: 10px;
+    }
+    .btn-container .btn {
+        margin-top: 10px;
+    }
+    .order-total {
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: right;
+        margin-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="container orders-container">
+    <h2>My Orders</h2>
+    {% for order in orders %}
+        <div class="order">
+            <h4>Order Summary:</h4>
+            <div class="order-summary">
+                {% for item in order.orderitem_set.all %}
+                    <div class="order-item">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        <div class="order-item-details">
+                            <h5>{{ item.product.name }}</h5>
+                            <p>Quantity: {{ item.quantity }}</p>
+                            <p>Price: ${{ item.product.discounted_price|floatformat:2 }}</p>
+                            <div class="btn-container">
+                                <a href="{% url 'customer:submit_review' item.id %}" class="btn btn-primary">Write a Review</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="order-details">
+                <div class="order-detail-item">
+                    <strong>Order ID:</strong> <span>{{ order.id }}</span>
+                </div>
+                <div class="order-detail-item">
+                    <strong>Date Ordered:</strong> <span>{{ order.date_ordered|date:"F j, Y, g:i a" }}</span>
+                </div>
+                <div class="order-detail-item">
+                    <strong>Transaction ID:</strong> <span>{{ order.transaction_id }}</span>
+                </div>
+                <div class="order-detail-item">
+                    <strong>Shipping Address:</strong> <span>{{ order.address }}</span>
+                </div>
+                <div class="order-detail-item">
+                    <strong>Status:</strong> <span class="order-status">{{ order.get_status_display }}</span>
+                </div>
+                <div class="order-total">
+                    Total Price: ${{ order.get_cart_total|floatformat:2 }}
+                </div>
+                {% if order.status == 'placed' %}
+                    <form method="post" action="{% url 'customer:cancel_order' order.id %}" class="btn-container">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Cancel Order</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>You have no orders.</p>
+    {% endfor %}
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        padding-top: 20px;
+    }
+    .wishlist-container {
+        padding: 20px;
+        background-color: #fff;
+        margin-top: 50px;
+    }
+    .wishlist-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ddd;
+        margin-bottom: 20px;
+    }
+    .wishlist-header h2 {
+        margin: 0;
+    }
+    .wishlist-item {
+        display: flex;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #ddd;
+    }
+    .wishlist-item:last-child {
+        border-bottom: none;
+    }
+    .wishlist-item img {
+        max-width: 80px;
+        margin-right: 20px;
+        cursor: pointer;
+    }
+    .wishlist-item .details {
+        flex: 2;
+    }
+    .wishlist-item .details .product-name {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+    .wishlist-item .details .product-price {
+        color: #f00;
+        font-size: 1.1rem;
+    }
+    .wishlist-item .details .old-price {
+        text-decoration: line-through;
+        color: #999;
+        margin-left: 10px;
+    }
+    .wishlist-item .details .discount {
+        color: green;
+        font-size: 1rem;
+        margin-left: 10px;
+    }
+    .wishlist-item .actions {
+        display: flex;
+        align-items: center;
+    }
+    .wishlist-item .actions .btn {
+        margin-right: 10px;
+        padding: 5px 10px;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="wishlist-container">
+    <div class="wishlist-header">
+        <h2>My Wishlist</h2>
+        <a href="{% url 'customer:home' %}" class="btn btn-secondary">Continue Shopping</a>
+    </div>
+    {% for item in wishlist_items %}
+    <div class="wishlist-item">
+        <a href="{% url 'customer:product_detail' item.product.id %}">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        </a>
+        <div class="details">
+            <div class="product-name">{{ item.product.name }}</div>
+            <div class="product-price">
+                ${{ item.product.discounted_price|floatformat:2 }}
+                {% if item.product.discount %}
+                    <span class="old-price">${{ item.product.price|floatformat:2 }}</span>
+                    <span class="discount">{{ item.product.discount }}% off</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="actions">
+            <a href="{% url 'customer:add_to_cart' item.product.id %}" class="btn btn-primary">Add to Cart</a>
+            <a href="{% url 'customer:remove_from_wishlist' item.product.id %}" class="btn btn-danger">Remove</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</section>
+{% endblock %}

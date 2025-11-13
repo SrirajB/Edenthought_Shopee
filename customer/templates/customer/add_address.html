@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Address - Shopease{% endblock %}
+
+{% block extra_css %}
+<style>
+    .address-container {
+        margin-top: 50px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        font-weight: bold;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+<div class="container address-container">
+    <h2>Add Address</h2>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_address">Address</label>
+            {{ form.address }}
+        </div>
+        <div class="form-group">
+            <label for="id_city">City</label>
+            {{ form.city }}
+        </div>
+        <div class="form-group">
+            <label for="id_state">State</label>
+            {{ form.state }}
+        </div>
+        <div class="form-group">
+            <label for="id_postal_code">Postal Code</label>
+            {{ form.postal_code }}
+        </div>
+        <div class="form-group">
+            <label for="id_country">Country</label>
+            {{ form.country }}
+        </div>
+        <div class="form-group">
+            <label for="id_phone">Phone</label>
+            {{ form.phone }}
+        </div>
+        <button type="submit" class="btn btn-primary">Add Address</button>
+    </form>
+</div>
+</section>
+{% endblock %}
